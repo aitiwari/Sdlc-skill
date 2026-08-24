@@ -3,7 +3,7 @@ category and notes (REQ-002 through REQ-010, REQ-012)."""
 
 from datetime import datetime, timezone
 
-from sqlmodel import Session, or_, select
+from sqlmodel import Session, func, or_, select
 
 from app.models.agent import Agent
 from app.models.customer import Customer
@@ -62,11 +62,18 @@ def list_tickets(
     items = [_to_ticket_out(ticket, customer.name) for ticket, customer in rows]
 
     # Counts reflect the full ticket set, not the current filter, so the
-    # dashboard summary (REQ-012) always shows the true totals.
-    all_tickets = session.exec(select(Ticket)).all()
+    # dashboard summary (REQ-012) always shows the true totals. Computed as
+    # a single GROUP BY aggregate rather than loading every ticket row into
+    # Python to tally them -- the previous version worked within this
+    # project's NFR-001 budget (<=200 seeded tickets) but was an unbounded
+    # full-table read that would degrade linearly with ticket volume
+    # (CR-003).
+    count_rows = session.exec(
+        select(Ticket.status, func.count()).group_by(Ticket.status)
+    ).all()
     counts = StatusCounts()
-    for t in all_tickets:
-        setattr(counts, t.status.value, getattr(counts, t.status.value) + 1)
+    for ticket_status, count in count_rows:
+        setattr(counts, ticket_status.value, count)
 
     return TicketListResponse(items=items, counts=counts)
 

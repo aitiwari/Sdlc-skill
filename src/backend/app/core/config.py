@@ -4,6 +4,11 @@ from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Exposed as a constant (not just an inline default) so callers -- notably
+# the startup check in app.main -- can detect "the operator never set a
+# real secret" without hardcoding the string a second time (CR-001).
+DEFAULT_JWT_SECRET = "dev-secret-change-me"
+
 
 class Settings(BaseSettings):
     """All runtime configuration lives here. No hardcoded URLs, keys or
@@ -12,7 +17,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     database_url: str = "sqlite:///./app.db"
-    jwt_secret: str = "dev-secret-change-me"
+    jwt_secret: str = DEFAULT_JWT_SECRET
     jwt_algorithm: str = "HS256"
     jwt_expires_minutes: int = 480
     cors_origins: str = "http://localhost:5173"
@@ -21,6 +26,10 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def uses_default_jwt_secret(self) -> bool:
+        return self.jwt_secret == DEFAULT_JWT_SECRET
 
 
 @lru_cache

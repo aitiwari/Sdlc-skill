@@ -2,6 +2,7 @@
 
 from fastapi.testclient import TestClient
 
+from app.core.security import create_access_token
 from app.models.agent import Agent
 
 
@@ -39,3 +40,13 @@ def test_logout_success(client: TestClient, auth_headers: dict[str, str]):
     response = client.post("/api/v1/auth/logout", headers=auth_headers)
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def test_token_with_non_numeric_subject_is_rejected_not_500(client: TestClient):
+    # Regression test for CR-002: a validly-signed token whose subject
+    # isn't an integer agent id previously crashed get_current_agent with
+    # an unhandled ValueError (int("not-an-id")), returning a bare 500
+    # instead of a clean 401.
+    token = create_access_token(subject="not-an-id")
+    response = client.get("/api/v1/tickets", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 401

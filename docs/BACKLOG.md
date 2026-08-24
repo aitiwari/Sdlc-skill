@@ -42,6 +42,8 @@ Status values: ⬜ NOT STARTED, 🟨 IN PROGRESS, ✅ DONE, ⛔ BLOCKED.
 | TASK-031 | US-010 | 3 | Customer API: GET /customers?q= matching account_number or name | backend | ✅ | src/backend/app/routers/customers.py, app/services/customer_service.py |
 | TASK-032 | US-010 | 4 | Customer lookup page/panel with search and results list | frontend | ✅ | src/frontend/src/pages/CustomerLookupPage.tsx |
 | TASK-033 | US-010 | 3 | Unit tests for customer lookup matching and no-match case | test | ✅ | src/backend/tests/test_customers.py |
+| TASK-034 | tech-debt | 5+ | CR-006: extract the duplicated 300ms debounce pattern in DashboardPage, CustomerLookupPage and NewTicketPage into a shared `useDebouncedValue` hook | frontend | ⬜ | |
+| TASK-035 | tech-debt | 5+ | CR-007: add rate limiting / lockout on POST /auth/login before any real (non-demo) deployment | backend | ⬜ | |
 
 ## Story roll up
 

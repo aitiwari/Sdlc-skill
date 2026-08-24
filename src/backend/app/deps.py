@@ -28,7 +28,16 @@ def get_current_agent(
     if subject is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired token")
 
-    agent = get_agent_by_id(session, int(subject))
+    try:
+        agent_id = int(subject)
+    except (TypeError, ValueError):
+        # A validly-signed token whose subject isn't an integer agent id --
+        # never produced by our own create_access_token, but the input is
+        # still attacker/future-format influenced, so it must not crash the
+        # request with an unhandled ValueError (CR-002).
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid token subject") from None
+
+    agent = get_agent_by_id(session, agent_id)
     if agent is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Agent no longer exists")
 
