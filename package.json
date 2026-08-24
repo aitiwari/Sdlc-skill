@@ -1,0 +1,12 @@
+{
+  "name": "scottish-power-customer-support-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Root project config for the Playwright e2e suite. Backend lives in src/backend, frontend in src/frontend.",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}

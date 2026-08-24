@@ -50,3 +50,19 @@ def test_token_with_non_numeric_subject_is_rejected_not_500(client: TestClient):
     token = create_access_token(subject="not-an-id")
     response = client.get("/api/v1/tickets", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 401
+
+
+def test_garbage_bearer_token_is_rejected(client: TestClient):
+    response = client.get(
+        "/api/v1/tickets", headers={"Authorization": "Bearer this-is-not-a-jwt"}
+    )
+    assert response.status_code == 401
+
+
+def test_token_for_deleted_agent_is_rejected(client: TestClient, agent: Agent):
+    # A token can be validly signed and structurally fine but reference an
+    # agent id that no longer exists (e.g. the account was removed after
+    # the token was issued).
+    token = create_access_token(subject=str(agent.id + 999))
+    response = client.get("/api/v1/tickets", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 401

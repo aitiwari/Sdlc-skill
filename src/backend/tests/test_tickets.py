@@ -75,6 +75,18 @@ def test_search_tickets_by_customer_name(
     assert response.json()["items"] == []
 
 
+def test_search_tickets_by_numeric_ticket_id(
+    client: TestClient, auth_headers: dict[str, str], session: Session, customer: Customer
+):
+    target = make_ticket(session, customer, subject="Target ticket")
+    make_ticket(session, customer, subject="Other ticket")
+
+    response = client.get(f"/api/v1/tickets?q={target.id}", headers=auth_headers)
+    items = response.json()["items"]
+    assert len(items) == 1
+    assert items[0]["id"] == target.id
+
+
 def test_get_ticket_detail(
     client: TestClient, auth_headers: dict[str, str], session: Session, customer: Customer
 ):
@@ -141,6 +153,13 @@ def test_update_status_valid(
     assert response.json()["status"] == "resolved"
 
 
+def test_update_status_ticket_not_found(client: TestClient, auth_headers: dict[str, str]):
+    response = client.patch(
+        "/api/v1/tickets/999/status", headers=auth_headers, json={"status": "resolved"}
+    )
+    assert response.status_code == 404
+
+
 def test_update_status_invalid_value_rejected(
     client: TestClient, auth_headers: dict[str, str], session: Session, customer: Customer
 ):
@@ -162,6 +181,13 @@ def test_update_category_valid(
     )
     assert response.status_code == 200
     assert response.json()["category"] == "meter"
+
+
+def test_update_category_ticket_not_found(client: TestClient, auth_headers: dict[str, str]):
+    response = client.patch(
+        "/api/v1/tickets/999/category", headers=auth_headers, json={"category": "billing"}
+    )
+    assert response.status_code == 404
 
 
 def test_update_category_invalid_value_rejected(
