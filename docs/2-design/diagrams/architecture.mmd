@@ -1,0 +1,26 @@
+graph TB
+    subgraph Frontend["React 18 + Vite + TypeScript (src/frontend)"]
+        Pages["Pages: Login, Dashboard, TicketDetail, NewTicket, CustomerLookup"]
+        Api["API client (fetch wrapper, auth header)"]
+        Pages --> Api
+    end
+
+    subgraph Backend["FastAPI (src/backend)"]
+        Routers["API routers<br/>auth, tickets, notes, customers"]
+        Services["Service layer<br/>auth_service, ticket_service, customer_service"]
+        Repos["Repository layer<br/>SQLModel session access"]
+        Models["SQLModel models<br/>Agent, Customer, Ticket, Note"]
+        Routers --> Services --> Repos --> Models
+    end
+
+    DB[("SQLite file<br/>app.db")]
+
+    Api -->|"HTTPS/JSON, Bearer JWT"| Routers
+    Models --> DB
+
+    classDef fe fill:#f4c14b,stroke:#4a1f6e,color:#1a1a1a;
+    classDef be fill:#4a1f6e,stroke:#2b1140,color:#ffffff;
+    classDef store fill:#e5e5e5,stroke:#4a1f6e,color:#1a1a1a;
+    class Pages,Api fe;
+    class Routers,Services,Repos,Models be;
+    class DB store;

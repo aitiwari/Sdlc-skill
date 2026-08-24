@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor A as Support Agent
+    participant FE as React app
+    participant API as FastAPI
+    participant DB as SQLite
+
+    A->>FE: Enter email + password, submit login
+    FE->>API: POST /api/v1/auth/login
+    API->>DB: SELECT agent WHERE email
+    DB-->>API: agent row + password_hash
+    API-->>FE: 200 { access_token }
+    FE-->>A: Redirect to dashboard
+
+    A->>FE: Open dashboard
+    FE->>API: GET /api/v1/tickets (Bearer token)
+    API->>DB: SELECT tickets JOIN customers
+    DB-->>API: ticket rows
+    API-->>FE: 200 [ tickets ]
+    FE-->>A: Render ticket list + status counts
+
+    A->>FE: Open a ticket
+    FE->>API: GET /api/v1/tickets/{id}
+    API->>DB: SELECT ticket, customer, notes
+    DB-->>API: ticket detail
+    API-->>FE: 200 { ticket }
+    FE-->>A: Render detail + note history
+
+    A->>FE: Change status to "in progress", add note
+    FE->>API: PATCH /api/v1/tickets/{id}/status
+    API->>DB: UPDATE ticket SET status
+    FE->>API: POST /api/v1/tickets/{id}/notes
+    API->>DB: INSERT note
+    API-->>FE: 200 { note }
+    FE-->>A: Update note history + dashboard status

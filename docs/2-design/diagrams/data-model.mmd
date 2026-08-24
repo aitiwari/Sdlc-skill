@@ -1,0 +1,38 @@
+erDiagram
+    AGENT ||--o{ NOTE : writes
+    AGENT ||--o{ TICKET : "assigned to"
+    CUSTOMER ||--o{ TICKET : raises
+    TICKET ||--o{ NOTE : has
+
+    AGENT {
+        int id PK
+        string name
+        string email UK
+        string password_hash
+        datetime created_at
+    }
+    CUSTOMER {
+        int id PK
+        string name
+        string account_number UK
+        string email
+        string phone
+    }
+    TICKET {
+        int id PK
+        int customer_id FK
+        int assigned_agent_id FK
+        string subject
+        string description
+        string category
+        string status
+        datetime created_at
+        datetime updated_at
+    }
+    NOTE {
+        int id PK
+        int ticket_id FK
+        int agent_id FK
+        string body
+        datetime created_at
+    }

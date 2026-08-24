@@ -1,0 +1,18 @@
+graph LR
+    subgraph Local["Local development (this build)"]
+        FE_local["Vite dev server<br/>npm run dev<br/>:5173"]
+        BE_local["Uvicorn<br/>uvicorn app.main:app --reload<br/>:8000"]
+        DB_local[("app.db<br/>SQLite file")]
+        FE_local -->|"proxy /api"| BE_local
+        BE_local --> DB_local
+    end
+
+    subgraph Future["Future deployment path (phase 10, not run in this build)"]
+        Vercel["Vercel<br/>static React build"]
+        Render["Render / Fly.io<br/>FastAPI container"]
+        Postgres[("Postgres<br/>Neon free tier")]
+        Vercel -->|"HTTPS"| Render
+        Render --> Postgres
+    end
+
+    Local -. "phase 10, skipped per ADR-001" .-> Future

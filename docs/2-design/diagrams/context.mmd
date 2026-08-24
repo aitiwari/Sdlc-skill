@@ -1,0 +1,14 @@
+graph TD
+    Agent["Support Agent<br/>(Scottish Power staff)"]
+    System["Customer Support Dashboard<br/>(FastAPI + React)"]
+    DB[("SQLite database<br/>customers, tickets, notes, agents")]
+
+    Agent -->|"logs in, manages tickets<br/>via browser"| System
+    System -->|"reads/writes"| DB
+
+    classDef actor fill:#f4c14b,stroke:#4a1f6e,color:#1a1a1a;
+    classDef system fill:#4a1f6e,stroke:#2b1140,color:#ffffff;
+    classDef store fill:#e5e5e5,stroke:#4a1f6e,color:#1a1a1a;
+    class Agent actor;
+    class System system;
+    class DB store;
