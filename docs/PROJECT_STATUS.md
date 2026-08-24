@@ -15,7 +15,7 @@ Deploy target: GitHub push only (phase 9). Phase 10 (Vercel deploy) is SKIPPED p
 | 1 | Requirements and user stories | `/scp-phase1-requirements` | ✅ DONE | 2026-08-24 | 12 REQs, 10 stories, 33 tasks. Slice 1 = US-001..US-005 |
 | 2 | Design and tech architecture | `/scp-phase2-design` | ✅ DONE | 2026-08-24 | ADR-002 stack, 5 diagrams rendered, 9 API endpoints, folder structure |
 | 3 | Backend coding | `/scp-phase3-backend` | ✅ DONE | 2026-08-24 | 9 endpoints built, 26 unit tests passing |
-| 4 | Frontend coding | `/scp-phase4-frontend` | ⬜ NOT STARTED | | |
+| 4 | Frontend coding | `/scp-phase4-frontend` | ✅ DONE | 2026-08-24 | 5 screens built, 8 component tests passing, verified end-to-end against live backend |
 | 5 | Code review | `/scp-phase5-code-review` | ⬜ NOT STARTED | | |
 | 6 | Testing | `/scp-phase6-testing` | ⬜ NOT STARTED | | |
 | 7 | Security testing | `/scp-phase7-security` | ⬜ NOT STARTED | | |
@@ -25,8 +25,8 @@ Deploy target: GitHub push only (phase 9). Phase 10 (Vercel deploy) is SKIPPED p
 
 ## Progress summary
 
-- Stories total: 10, done: 0 (all 10 in progress: backend + unit tests done, frontend pending)
-- Tasks total: 33, done: 21
+- Stories total: 10, done: 10
+- Tasks total: 33, done: 33
 - Open high or medium findings: 0
 
 ## Change log
@@ -37,6 +37,7 @@ Deploy target: GitHub push only (phase 9). Phase 10 (Vercel deploy) is SKIPPED p
 | 2026-08-24 | 1 | Requirements spec (12 REQs), user stories (10 stories, 33 tasks), scope/slices written. Backlog populated |
 | 2026-08-24 | 2 | ADR-002 (stack), design document (md + docx), 5 Mermaid diagrams (rendered to PNG), API design (9 endpoints), folder structure for phases 3-4 |
 | 2026-08-24 | 3 | Backend built: FastAPI app, SQLModel models, 9 endpoints (auth, tickets, notes, customers), seed data, 26 passing unit tests. Backend notes written |
+| 2026-08-24 | 4 | Frontend built: React app, 5 screens, typed API client, auth context/route guard, 8 passing component tests, prod build succeeds. Verified full Slice 1 + Slice 2 flow end-to-end against live backend (headless browser). Frontend notes written. All 10 stories now done |
 
 ## Risks and blockers
 

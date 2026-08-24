@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens for the Scottish Power Customer Support Dashboard.
+ * A placeholder utility-company palette (deep purple/indigo primary,
+ * warm amber accent) -- explicitly not the real trademarked brand
+ * assets, see the root README.md.
+ */
+@theme {
+  --color-brand-50: #f4effa;
+  --color-brand-100: #e5d8f3;
+  --color-brand-200: #c9b0e6;
+  --color-brand-300: #a988da;
+  --color-brand-400: #7d59b8;
+  --color-brand-500: #4a1f6e;
+  --color-brand-600: #3d1a5c;
+  --color-brand-700: #2b1140;
+  --color-brand-800: #1e0c2d;
+  --color-brand-900: #14071e;
+
+  --color-accent-400: #f7d27a;
+  --color-accent-500: #f4c14b;
+  --color-accent-600: #d9a52f;
+
+  --color-status-open: #b45309;
+  --color-status-open-bg: #fef3c7;
+  --color-status-in_progress: #1d4ed8;
+  --color-status-in_progress-bg: #dbeafe;
+  --color-status-resolved: #15803d;
+  --color-status-resolved-bg: #dcfce7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
